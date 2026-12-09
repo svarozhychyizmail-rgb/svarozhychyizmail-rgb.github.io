@@ -1,0 +1,25 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Підключення TikTok — СК «Сварожичі»</title><link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<style>.code{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;word-break:break-all;font-family:ui-monospace,monospace;font-size:14px;margin:16px 0}</style></head><body>
+<header><div class="wrap nav"><a class="brand" href="index.html"><img src="emblem.png" alt="">СК «Сварожичі»</a><a class="btn ghost" href="index.html">На головну</a></div></header>
+<main class="doc">
+<h1>Підключення TikTok</h1>
+<p class="meta">Службова сторінка контент-бота клубу.</p>
+<div id="ok" style="display:none">
+<p>TikTok підтвердив доступ. Скопіюйте команду нижче і надішліть її боту в Telegram:</p>
+<div class="code" id="cmd"></div>
+<button class="btn" id="copy">Скопіювати команду</button>
+<p style="margin-top:16px">Або скопіюйте адресу цієї сторінки з адресного рядка і надішліть боту після <code>/tiktok_auth</code>.</p>
+</div>
+<div id="bad" style="display:none"><p>Коду авторизації немає. Поверніться в Telegram, надішліть боту <code>/tiktok</code> і пройдіть за посиланням ще раз.</p></div>
+<script>
+const q=new URLSearchParams(location.search);const code=q.get('code');
+if(code){document.getElementById('ok').style.display='block';
+ const cmd='/tiktok_auth '+location.href;document.getElementById('cmd').textContent=cmd;
+ document.getElementById('copy').onclick=()=>{navigator.clipboard.writeText(cmd).then(()=>{document.getElementById('copy').textContent='Скопійовано ✓'})};
+}else{document.getElementById('bad').style.display='block'}
+</script>
+</main>
+<footer><div class="wrap"><div>© 1997–2026 ГО «Спортивний клуб «Сварожичі», Ізмаїл</div><div><a href="privacy.html">Політика конфіденційності</a> · <a href="terms.html">Умови використання</a></div></div></footer>
+</body></html>
