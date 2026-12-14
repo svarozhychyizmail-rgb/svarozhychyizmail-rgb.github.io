@@ -38,6 +38,9 @@ h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
 .grid{display:grid;gap:16px}
 .grid.c3{grid-template-columns:repeat(3,1fr)}
 .grid.c2{grid-template-columns:repeat(2,1fr)}
+.grid.c4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.grid.c4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid.c4{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
 .card h3{font-size:19px;margin-bottom:8px}
 .card p{color:var(--muted);font-size:15px}
